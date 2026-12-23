@@ -1,0 +1,75 @@
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Databases / user data / generated artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+pgdata/
+data/
+uploads/
+user_data/
+generated/
+exports/
+backups/
+*.bak
+*.xlsx
+*.pdf
+
+# Certificates / private keys
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Unverified screenshots (do not publish until visually reviewed)
+frontend/login-mobile.png
+frontend/login-screenshot.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# TypeScript build info
+*.tsbuildinfo
+
