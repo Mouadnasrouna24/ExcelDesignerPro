@@ -1,0 +1,30 @@
+# Applies to the single-container root Dockerfile build only.
+# backend/.dockerignore and frontend/.dockerignore still govern Compose builds.
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+**/.venv/
+**/node_modules/
+**/.pytest_cache/
+**/__pycache__/
+**/*.py[cod]
+**/tests/
+frontend/dist/
+frontend/certs/
+frontend/login-mobile.png
+frontend/login-screenshot.png
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.log
+PHASE*.md
+README.md

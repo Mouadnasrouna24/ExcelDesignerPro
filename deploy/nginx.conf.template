@@ -1,0 +1,62 @@
+# Rendered at container startup by deploy/entrypoint.sh using PORT and an
+# internal loopback upstream port. All writable paths live under /tmp so the
+# image runs on Deplexo's read-only root filesystem as an unprivileged user.
+daemon off;
+pid /tmp/edp-nginx.pid;
+error_log /dev/stderr warn;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    log_format edp '$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent';
+    access_log /dev/stdout edp;
+
+    client_body_temp_path /tmp/nginx/client_temp;
+    proxy_temp_path /tmp/nginx/proxy_temp;
+    fastcgi_temp_path /tmp/nginx/fastcgi_temp;
+    uwsgi_temp_path /tmp/nginx/uwsgi_temp;
+    scgi_temp_path /tmp/nginx/scgi_temp;
+
+    sendfile on;
+    tcp_nopush on;
+    keepalive_timeout 65;
+    client_max_body_size 8m;
+
+    server {
+        listen __PORT__;
+        server_name _;
+
+        root /usr/share/nginx/html;
+        index index.html;
+
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+        location /api/ {
+            proxy_pass http://127.0.0.1:__UPSTREAM_PORT__;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Forwarded-Host $host;
+            proxy_set_header Connection "";
+        }
+
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+
+        location = /healthz {
+            access_log off;
+            add_header Content-Type text/plain;
+            return 200 "ok\n";
+        }
+    }
+}
